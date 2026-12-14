@@ -110,7 +110,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   initProductSpinViewer();
   initSearch();
   lucide.createIcons();
-  if ('BroadcastChannel' in window) {
+  if (!isGitHubPages && 'BroadcastChannel' in window) {
     catalogChannel = new BroadcastChannel('nopian-store-catalog');
     catalogChannel.addEventListener('message', async event => {
       if (event.data?.type !== 'catalog-updated') return;
@@ -125,12 +125,14 @@ document.addEventListener('DOMContentLoaded', async () => {
       } finally { catalogSyncInProgress = false; }
     });
   }
-  window.setInterval(async () => {
-    if (document.visibilityState !== 'visible' || catalogSyncInProgress) return;
-    catalogSyncInProgress = true;
-    try { if (await loadBackendCatalog()) renderProducts(); }
-    finally { catalogSyncInProgress = false; }
-  }, 3000);
+  if (!isGitHubPages) {
+    window.setInterval(async () => {
+      if (document.visibilityState !== 'visible' || catalogSyncInProgress) return;
+      catalogSyncInProgress = true;
+      try { if (await loadBackendCatalog()) renderProducts(); }
+      finally { catalogSyncInProgress = false; }
+    }, 3000);
+  }
 });
 
 async function loadBackendCatalog() {

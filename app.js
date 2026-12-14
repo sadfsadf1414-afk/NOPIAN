@@ -90,7 +90,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     return;
   }
   const backendConnected = await loadBackendCatalog();
-  if (!backendConnected && location.protocol === 'file:') {
+  // GitHub Pages is a static host, so it has no /api/products endpoint.
+  // Always fall back to the bundled showcase catalog when the API is unavailable.
+  if (!backendConnected) {
     const existingIds = new Set(PRODUCTS.map(product => product.id));
     PRODUCTS.push(...STANDALONE_CATALOG.filter(product => !existingIds.has(product.id)));
     document.body.classList.add('standalone-store');

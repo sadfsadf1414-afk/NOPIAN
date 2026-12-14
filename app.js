@@ -89,7 +89,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     location.replace('http://127.0.0.1:3001/');
     return;
   }
-  const backendConnected = await loadBackendCatalog();
+  // GitHub Pages is a static host. Use the bundled catalog there even if its
+  // fallback route returns an unexpected successful response for /api/products.
+  const isGitHubPages = location.hostname.endsWith('github.io');
+  const backendConnected = isGitHubPages ? false : await loadBackendCatalog();
   // GitHub Pages is a static host, so it has no /api/products endpoint.
   // Always fall back to the bundled showcase catalog when the API is unavailable.
   if (!backendConnected) {

@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOPIAN® | Clean Minimal Streetwear Luxury</title>
+  <meta name="description" content="NOPIAN - Premium Minimalist Streetwear Caps. Crafted with 100% Japanese heavyweight cotton twill and signature 3D white embroidery. No plan. Just style.">
+
+  <!-- Favicon / Minimal App Icon -->
+  <link rel="icon" type="image/svg+xml" href="images/nopian_logo.svg">
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bgPrimary: '#FFFFFF',
+            bgSecondary: '#F5F5F3',
+            textPrimary: '#171717',
+            textSecondary: '#777777',
+            darkSection: '#111111',
+            brandLogo: '#FFFFFF',
+            borderLight: '#E5E5E3',
+            borderDark: '#222222',
+          },
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['Space Mono', 'SF Mono', 'Menlo', 'monospace'],
+          },
+          letterSpacing: {
+            street: '0.22em',
+            ultra: '0.35em',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css?v=quickview-scroll-fix-20261202">
+</head>
+<body class="bg-[#FFFFFF] text-[#171717] antialiased selection:bg-[#111111] selection:text-white">
+
+  <!-- ==========================================================================
+       TOP ANNOUNCEMENT BAR (Subtle Monochrome Street Luxury Ticker)
+       ========================================================================== -->
+  <div class="bg-[#111111] text-[#A0A0A0] text-[11px] font-mono uppercase tracking-widest py-2 px-4 border-b border-[#222222]">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <div class="hidden md:flex items-center gap-6">
+        <span>EDITION: DROP 01 / ARCHIVE</span>
+        <span class="text-[#444444]">•</span>
+        <span>BANGKOK / TOKYO</span>
+      </div>
+      <div class="mx-auto md:mx-0 text-center">
+        <span>PRODUCT LOOKBOOK — NO PLAN. JUST STYLE.</span>
+      </div>
+    </div>
+  </div>
+  <div id="standalone-mode-notice" class="hidden border-b border-[#d8d4ca] bg-[#f7f5ef] px-4 py-2 text-center text-[10px] text-[#665f50]">NOPIAN LOOKBOOK — แคตตาล็อกสินค้าและภาพประกอบ</div>
+
+  <!-- ==========================================================================
+       NAVBAR (Black Bar with Pure White NOPIAN Logo)
+       Requirement: "Navbar เรียบง่าย มีโลโก้ NOPIAN สีขาวอยู่บนแถบสีดำ"
+       ========================================================================== -->
+  <header class="sticky top-0 z-50 bg-[#111111] text-white border-b border-[#222222] transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Left: Pure White NOPIAN Logo -->
+      <a href="#home" class="flex items-center gap-3 group focus:outline-none">
+        <div class="py-1">
+          <!-- Logo is strictly 100% white on black background -->
+          <span class="nopian-logo-text text-xl sm:text-2xl font-black tracking-street text-white">
+            NOPIAN
+          </span>
+        </div>
+      </a>
+
+      <!-- Center: Navigation Links -->
+      <nav class="hidden md:flex items-center space-x-10 text-xs font-semibold tracking-street uppercase">
+        <a href="#home" class="text-white hover:text-[#999999] transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 hover:after:w-full after:h-[1px] after:bg-white after:transition-all">
+          HOME
+        </a>
+        <a href="#shop-section" class="text-[#CCCCCC] hover:text-white transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 hover:after:w-full after:h-[1px] after:bg-white after:transition-all">
+          SHOP
+        </a>
+        <a href="#collection-section" class="text-[#CCCCCC] hover:text-white transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 hover:after:w-full after:h-[1px] after:bg-white after:transition-all">
+          COLLECTION
+        </a>
+        <a href="#inside-label-section" class="text-[#CCCCCC] hover:text-white transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 hover:after:w-full after:h-[1px] after:bg-white after:transition-all">
+          DETAILS
+        </a>
+        <a href="#about-section" class="text-[#CCCCCC] hover:text-white transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 hover:after:w-full after:h-[1px] after:bg-white after:transition-all">
+          ABOUT
+        </a>
+      </nav>
+
+      <!-- Catalog tools -->
+      <div class="flex items-center space-x-5">
+        <!-- Live Search Toggle -->
+        <button id="search-toggle-btn" class="p-2 text-[#CCCCCC] hover:text-white transition-colors" title="Search catalog">
+          <i data-lucide="search" class="w-4 h-4"></i>
+        </button>
+
+        <!-- Mobile Menu Hamburger -->
+        <button id="mobile-menu-toggle" class="md:hidden p-2 text-white" onclick="toggleMobileMenu()">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden bg-[#161616] border-b border-[#222222] px-6 py-6 space-y-4">
+      <a href="#home" onclick="toggleMobileMenu()" class="block text-sm font-bold tracking-widest text-white uppercase">HOME</a>
+      <a href="#shop-section" onclick="toggleMobileMenu()" class="block text-sm font-bold tracking-widest text-[#AAAAAA] hover:text-white uppercase">SHOP</a>
+      <a href="#collection-section" onclick="toggleMobileMenu()" class="block text-sm font-bold tracking-widest text-[#AAAAAA] hover:text-white uppercase">COLLECTION</a>
+      <a href="#inside-label-section" onclick="toggleMobileMenu()" class="block text-sm font-bold tracking-widest text-[#AAAAAA] hover:text-white uppercase">DETAILS</a>
+      <a href="#about-section" onclick="toggleMobileMenu()" class="block text-sm font-bold tracking-widest text-[#AAAAAA] hover:text-white uppercase">ABOUT</a>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       HERO SECTION
+       Requirements:
+       - พื้นหลังสีขาวเป็นหลัก (#FFFFFF)
+       - ภาพหมวก NOPIAN สีดำขนาดใหญ่
+       - Headline: "NO PLAN. JUST STYLE."
+       - Subtitle: "Minimal Design. Maximum Identity."
+       - ปุ่ม SHOP NOW สีดำ ตัวอักษรสีขาว
+       - จัดวางภาพให้โดดเด่นและมีพื้นที่ว่างรอบภาพ (Generous negative space)
+       ========================================================================== -->
+  <section id="home" class="relative bg-[#FFFFFF] min-h-[calc(100vh-5rem)] flex items-center justify-center py-16 md:py-24 border-b border-[#E5E5E3]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        
+        <!-- Left Column: Editorial Headline & Actions -->
+        <div class="lg:col-span-5 flex flex-col justify-center space-y-8 order-2 lg:order-1 text-left">
+          
+          <!-- Serial Tag -->
+          <div class="inline-flex items-center gap-3">
+            <span class="w-2 h-2 bg-[#111111]"></span>
+            <span class="text-xs font-mono text-[#777777] uppercase tracking-ultra">
+              SIGNATURE DROP 01 / 2026
+            </span>
+          </div>
+
+          <!-- Headline & Subtitle -->
+          <div class="space-y-4">
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-[#171717] tracking-tight leading-[1.05] uppercase">
+              NO PLAN.<br>JUST STYLE.
+            </h1>
+            <p class="text-base sm:text-lg font-medium text-[#777777] tracking-wider uppercase">
+              Minimal Design. Maximum Identity.
+            </p>
+          </div>
+
+          <!-- Editorial Descriptive Text -->
+          <p class="text-sm text-[#777777] leading-relaxed max-w-md">
+            The definitive monochromatic silhouette. Engineered from 480GSM Japanese cotton twill with high-density 3D white embroidery. Built for those who carve their own trajectory.
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+            <!-- SHOP NOW Button: Black background, pure white text -->
+            <a href="#shop-section" class="btn-street-black text-center text-xs">
+              SHOP NOW
+            </a>
+            
+            <a href="#collection-section" class="btn-street-outline text-center text-xs">
+              EXPLORE COLLECTION
+            </a>
+          </div>
+
+          <!-- Architecture Specs -->
+          <div class="pt-8 border-t border-[#E5E5E3] grid grid-cols-3 gap-6 text-left">
+            <div>
+              <p class="text-[10px] font-mono text-[#777777] uppercase tracking-wider">FABRIC</p>
+              <p class="text-xs font-bold text-[#171717] uppercase mt-1">480GSM TWILL</p>
+            </div>
+            <div>
+              <p class="text-[10px] font-mono text-[#777777] uppercase tracking-wider">EMBROIDERY</p>
+              <p class="text-xs font-bold text-[#171717] uppercase mt-1">3D DENSITY</p>
+            </div>
+            <div>
+              <p class="text-[10px] font-mono text-[#777777] uppercase tracking-wider">HARDWARE</p>
+              <p class="text-xs font-bold text-[#171717] uppercase mt-1">MATTE BLACK</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Column: Large Black NOPIAN Cap Image with Generous Whitespace -->
+        <div class="lg:col-span-7 flex flex-col items-center justify-center order-1 lg:order-2">
+          
+          <div class="w-full relative bg-[#F5F5F3] p-8 sm:p-14 md:p-20 flex items-center justify-center border border-[#E5E5E3]">
+            
+
+
+            <!-- NO PLAN hand-drawn signature mark with a moving light pass -->
+            <div class="logo-hero-stage relative w-full max-w-[520px] flex items-center justify-center">
+              <img id="hero-cap-img" src="images/nopian_handdrawn_logo.png" alt="NO PLAN hand-drawn logo with crown and underline" class="logo-hero-image">
+              <span class="logo-light-pass" aria-hidden="true"></span>
+            </div>
+
+          </div>
+
+
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       BRAND TICKER (Minimalist Monochrome Marquee)
+       ========================================================================== -->
+  <div class="bg-[#F5F5F3] border-b border-[#E5E5E3] py-3.5 overflow-hidden">
+    <div class="ticker-wrap flex">
+      <div class="ticker-move text-xs font-mono tracking-street uppercase text-[#171717] flex items-center gap-10">
+        <span>NOPIAN® ARCHIVE</span>
+        <span>—</span>
+        <span>NO PLAN. JUST STYLE.</span>
+        <span>—</span>
+        <span>100% HEAVY JAPANESE TWILL</span>
+        <span>—</span>
+        <span>STRICT MONOCHROME LUXURY</span>
+        <span>—</span>
+        <span>PURE WHITE 3D EMBROIDERY</span>
+        <span>—</span>
+        <span>ZERO GRADIENTS. ZERO DISTRACTIONS.</span>
+        <span>—</span>
+        <span>NOPIAN® ARCHIVE</span>
+        <span>—</span>
+        <span>NO PLAN. JUST STYLE.</span>
+        <span>—</span>
+        <span>100% HEAVY JAPANESE TWILL</span>
+        <span>—</span>
+        <span>STRICT MONOCHROME LUXURY</span>
+        <span>—</span>
+        <span>PURE WHITE 3D EMBROIDERY</span>
+        <span>—</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       PRODUCT SECTION ("THE ARCHIVE" / "SHOP")
+       Requirements:
+       - พื้นหลังสีขาวหรือเทาอ่อน (#FFFFFF หรือ #F5F5F3)
+       - แสดงภาพหมวกแบบ Studio Product Photography
+       - ภาพสินค้าเน้นหมวกสีดำและงานปักโลโก้สีขาว
+       - การ์ดสินค้าเรียบง่าย ไม่มีกรอบตกแต่งเยอะ
+       - แสดงข้อมูลภาพและรายละเอียดสินค้าอย่างเดียว
+       ========================================================================== -->
+  <section id="shop-section" class="py-20 md:py-28 bg-[#FFFFFF] border-b border-[#E5E5E3]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div>
+          <p class="text-xs font-mono uppercase tracking-ultra text-[#777777]">
+            CURATED CAPSULE // 2026
+          </p>
+          <h2 class="text-3xl sm:text-4xl font-black text-[#171717] tracking-tight uppercase mt-2">
+            THE ARCHIVE
+          </h2>
+            <p class="text-sm text-[#777777] mt-2 max-w-lg">
+            แคตตาล็อกหมวก NOPIAN รวมภาพสินค้า สี งานปัก และรายละเอียดของแต่ละรุ่น
+          </p>
+        </div>
+
+        <!-- Sort & Counter Bar -->
+        <div class="flex items-center gap-4 text-xs">
+          <span id="products-count" class="font-mono text-[#777777] uppercase">
+            6 PRODUCTS
+          </span>
+          <div class="flex items-center border border-[#E5E5E3] px-3 py-2 bg-white">
+            <label for="sort-select" class="text-[#777777] font-mono mr-2">SORT:</label>
+            <select id="sort-select" class="bg-transparent font-semibold uppercase text-[#171717] focus:outline-none cursor-pointer">
+              <option value="featured">FEATURED</option>
+              <option value="name">NAME: A-Z</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="flex flex-wrap items-center gap-2 mb-10 border-b border-[#E5E5E3] pb-4">
+        <button class="filter-tab-btn bg-[#111111] text-white px-5 py-2 text-xs font-bold tracking-street uppercase transition-all" data-category="all">
+          ALL CAPS
+        </button>
+        <button class="filter-tab-btn bg-transparent text-[#777777] hover:text-black px-5 py-2 text-xs font-bold tracking-street uppercase transition-all" data-category="dad-cap">
+          DAD CAPS
+        </button>
+        <button class="filter-tab-btn bg-transparent text-[#777777] hover:text-black px-5 py-2 text-xs font-bold tracking-street uppercase transition-all" data-category="snapback">
+          SNAPBACKS
+        </button>
+        <button class="filter-tab-btn bg-transparent text-[#777777] hover:text-black px-5 py-2 text-xs font-bold tracking-street uppercase transition-all" data-category="signature">
+          LIMITED EDITIONS
+        </button>
+        <button class="filter-tab-btn bg-transparent text-[#777777] hover:text-black px-5 py-2 text-xs font-bold tracking-street uppercase transition-all" data-category="beanie">
+          BEANIE
+        </button>
+      </div>
+
+      <!-- Product Cards Grid (Rendered Dynamically via app.js) -->
+      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Rendered by JavaScript -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       COLLECTION SHOWCASE SECTION
+       Clean architectural lookbook presenting the craft & street luxury aesthetic
+       ========================================================================== -->
+  <section id="collection-section" class="py-20 md:py-28 bg-[#F5F5F3] border-b border-[#E5E5E3]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left: Collection Lookbook Visual -->
+        <div class="lg:col-span-7 bg-[#111111] border border-[#222222] p-4 sm:p-6 shadow-2xl">
+          <div class="relative w-full aspect-[4/3] overflow-hidden flex items-center justify-center">
+            <img src="images/lookbook_editorial.svg" alt="NOPIAN Lookbook Editorial" class="w-full h-full object-cover">
+          </div>
+        </div>
+
+        <!-- Right: Craftsmanship Breakdown -->
+        <div class="lg:col-span-5 space-y-8">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-ultra text-[#777777]">
+              CRAFTSMANSHIP MANIFESTO
+            </span>
+            <h2 class="text-3xl font-black text-[#171717] tracking-tight uppercase mt-2">
+              DISCIPLINE IN EVERY FIBER.
+            </h2>
+            <p class="text-sm text-[#777777] leading-relaxed mt-4">
+              We reject lightweight generic blanks. Every NOPIAN cap is built from custom-milled Japanese twills, reinforced buckram crowns, and high-density embroidery threads calibrated to withstand years of everyday wear without losing form.
+            </p>
+          </div>
+
+          <!-- Feature List -->
+          <div class="space-y-6 pt-4 border-t border-[#E5E5E3]">
+            
+            <div class="flex items-start gap-4">
+              <span class="w-6 h-6 bg-[#111111] text-white text-xs font-mono flex items-center justify-center flex-shrink-0 mt-0.5">
+                01
+              </span>
+              <div>
+                <h4 class="text-xs font-bold uppercase tracking-wider text-[#171717]">25,000+ HIGH-DENSITY WHITE STITCHES</h4>
+                <p class="text-xs text-[#777777] mt-1">
+                  Dimensional 3D embroidery technique creates architectural shadow lines and undeniable tactile depth.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <span class="w-6 h-6 bg-[#111111] text-white text-xs font-mono flex items-center justify-center flex-shrink-0 mt-0.5">
+                02
+              </span>
+              <div>
+                <h4 class="text-xs font-bold uppercase tracking-wider text-[#171717]">HEAVYWEIGHT COTTON TWILL (480GSM)</h4>
+                <p class="text-xs text-[#777777] mt-1">
+                  Custom-woven in Okayama, Japan. Rigid enough to maintain structure, soft enough to mold naturally to the wearer.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <span class="w-6 h-6 bg-[#111111] text-white text-xs font-mono flex items-center justify-center flex-shrink-0 mt-0.5">
+                03
+              </span>
+              <div>
+                <h4 class="text-xs font-bold uppercase tracking-wider text-[#171717]">CUSTOM MATTE BLACK HARDWARE</h4>
+                <p class="text-xs text-[#777777] mt-1">
+                  Laser-engraved anodized metal buckle clasps and tonal eyelets that resist rust and corrosion.
+                </p>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="pt-4">
+            <button onclick="scrollToShop()" class="btn-street-black text-xs">
+              BROWSE COLLECTION
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       INTERIOR LABEL / BRAND IDENTITY
+       ========================================================================== -->
+  <section id="inside-label-section" class="py-16 md:py-24 bg-[#F5F5F3] border-b border-[#E5E5E3]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <p class="text-[10px] font-mono uppercase tracking-[0.3em] text-[#777777]">DESIGN DETAIL / 01</p>
+        <h2 class="mt-3 text-2xl sm:text-3xl font-black uppercase tracking-tight text-[#171717]">THE DETAILS INSIDE.</h2>
+        <p class="mt-3 text-sm text-[#777777]">ป้ายทอประจำหมวก NOPIAN ซ่อนอยู่ด้านใน บอกทั้งตัวตน วัสดุ และวิธีดูแลชิ้นงาน</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-4 md:gap-5">
+        <div class="min-h-[250px] md:min-h-[320px] md:col-span-2 rounded-2xl bg-[#111111] border border-[#222222] flex flex-col items-center justify-center p-8 text-center">
+          <img src="images/nopian_logo.svg" alt="NOPIAN" class="w-28 h-28 object-contain">
+          <p class="mt-5 text-lg font-black tracking-[0.2em] text-white">NOPIAN</p>
+          <p class="mt-1 text-[10px] font-mono tracking-[0.25em] text-[#999999]">NO PLAN. JUST STYLE.</p>
+        </div>
+        <div class="min-h-[250px] md:min-h-[320px] md:col-span-3 rounded-2xl bg-white border border-[#E5E5E3] flex items-center justify-center p-5 sm:p-8 overflow-hidden">
+          <img src="images/nopian_inner_label.png" alt="ป้ายทอด้านในหมวก NOPIAN พร้อมข้อมูลขนาด วัสดุ ช่องทางติดต่อ และวิธีดูแล" class="max-h-[290px] w-full object-contain">
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-4 md:mt-5">
+        <div class="brand-swatch-card"><span class="brand-swatch" style="--swatch:#111111"></span><strong>INK BLACK</strong><small>#111111</small><em>ความมั่นใจและตัวตนที่ชัดเจน</em></div>
+        <div class="brand-swatch-card"><span class="brand-swatch" style="--swatch:#171717"></span><strong>GRAPHITE</strong><small>#171717</small><em>ความแข็งแรง สุขุม และเหนือกาลเวลา</em></div>
+        <div class="brand-swatch-card"><span class="brand-swatch" style="--swatch:#777777"></span><strong>SOFT GREY</strong><small>#777777</small><em>ความสมดุลและความเรียบง่าย</em></div>
+        <div class="brand-swatch-card"><span class="brand-swatch" style="--swatch:#F5F5F3"></span><strong>WOVEN WHITE</strong><small>#F5F5F3</small><em>ความสะอาดและรายละเอียดที่พิถีพิถัน</em></div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4 md:mt-5">
+        <div class="brand-detail-card"><span aria-hidden="true">✳</span><p>ข้อมูลขนาดและวัสดุอ่านง่าย อยู่ในตำแหน่งด้านในหมวก</p></div>
+        <div class="brand-detail-card"><span aria-hidden="true">✳</span><p>ผ้าคอตตอนทวิลสีดำ พร้อมป้ายทอแบรนด์ NOPIAN</p></div>
+        <div class="brand-detail-card"><span aria-hidden="true">✳</span><p>มีคำแนะนำการซักและดูแล เพื่อรักษาทรงและงานปัก</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       BRAND STORY SECTION
+       Requirements:
+       - ใช้พื้นหลังสีดำ (#111111)
+       - แสดงโลโก้ NOPIAN สีขาวขนาดใหญ่
+       - ข้อความ "NO PLAN, JUST YOUR OWN WAY."
+       - เล่าเรื่องแบรนด์ที่เน้นความเป็นตัวเองและความเรียบง่าย
+       ========================================================================== -->
+  <section id="about-section" class="py-24 md:py-36 bg-[#111111] text-white border-b border-[#222222] relative overflow-hidden">
+    
+    <!-- Subtle Background Architectural Grid Overlay -->
+    <div class="absolute inset-0 opacity-5 pointer-events-none" style="background-image: linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px); background-size: 80px 80px;"></div>
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+      
+      <!-- Large White NOPIAN Logo -->
+      <div class="mb-10 flex justify-center">
+        <div class="inline-block py-2 px-6 border-b border-white/20">
+          <span class="text-4xl sm:text-6xl md:text-7xl font-black tracking-ultra text-white uppercase select-none">
+            NOPIAN
+          </span>
+        </div>
+      </div>
+
+      <!-- Core Tagline: "NO PLAN, JUST YOUR OWN WAY." -->
+      <h2 class="text-2xl sm:text-4xl md:text-5xl font-black tracking-street uppercase text-white leading-tight mb-8">
+        NO PLAN, JUST YOUR OWN WAY.
+      </h2>
+
+      <!-- Brand Story Manifesto -->
+      <div class="max-w-3xl mx-auto space-y-6 text-sm sm:text-base text-[#AAAAAA] leading-relaxed font-light">
+        <p>
+          In a world cluttered with fleeting trends, aggressive colors, and noisy logos, <strong class="text-white font-semibold">NOPIAN</strong> exists to strip away the unnecessary. We believe that authentic style doesn’t follow a predetermined formula or society’s blueprint.
+        </p>
+        <p>
+          We don't design for the masses. We craft for individuals who walk their own path with quiet confidence. Our canvas is strictly monochrome: pitch-black heavyweight Japanese twill punctuated exclusively by our stark, dimensional white embroidered mark.
+        </p>
+        <p class="text-white font-medium tracking-wide">
+          No color distractions. No gradients. No compromises. Just pure silhouette and absolute identity.
+        </p>
+      </div>
+
+      <!-- 3 Core Brand Pillars -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16 pt-16 border-t border-[#222222] text-left">
+        
+        <div class="p-6 bg-[#171717] border border-[#222222]">
+          <span class="text-xs font-mono text-[#777777] uppercase tracking-widest">PILLAR 01</span>
+          <h3 class="text-sm font-bold uppercase tracking-wider text-white mt-3">UNCOMPROMISING PURITY</h3>
+          <p class="text-xs text-[#999999] leading-relaxed mt-2">
+            Every garment adheres strictly to high-contrast monochrome tones. The white logo remains inviolable across all editions.
+          </p>
+        </div>
+
+        <div class="p-6 bg-[#171717] border border-[#222222]">
+          <span class="text-xs font-mono text-[#777777] uppercase tracking-widest">PILLAR 02</span>
+          <h3 class="text-sm font-bold uppercase tracking-wider text-white mt-3">TACTILE DIMENSION</h3>
+          <p class="text-xs text-[#999999] leading-relaxed mt-2">
+            25,000 passes of pure white industrial thread give each cap an undeniable physical texture that commands presence.
+          </p>
+        </div>
+
+        <div class="p-6 bg-[#171717] border border-[#222222]">
+          <span class="text-xs font-mono text-[#777777] uppercase tracking-widest">PILLAR 03</span>
+          <h3 class="text-sm font-bold uppercase tracking-wider text-white mt-3">TIMELESS CALIBER</h3>
+          <p class="text-xs text-[#999999] leading-relaxed mt-2">
+            Custom Japanese twills and reinforced buckram structure ensure your silhouette looks as sharp in year five as day one.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       PRODUCT AND ORDER ASSURANCE
+       ========================================================================== -->
+  <section class="py-20 bg-[#FFFFFF] border-b border-[#E5E5E3]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-xl mx-auto mb-16">
+        <p class="text-xs font-mono uppercase tracking-ultra text-[#777777]">NOPIAN LOOKBOOK</p>
+        <h2 class="text-3xl font-black text-[#171717] tracking-tight uppercase mt-2">DESIGN NOTES</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <div class="p-8 bg-[#F5F5F3] border border-[#E5E5E3] flex flex-col justify-between">
+          <div>
+            <p class="text-[10px] font-mono uppercase tracking-[.2em] text-[#777]">01 / Product view</p>
+            <h3 class="mt-4 text-lg font-black uppercase">Explore every angle</h3>
+            <p class="mt-2 text-xs text-[#666] leading-relaxed">เปิดดูภาพหลายมุม ลากเพื่อเปลี่ยนมุมหมวก และขยายภาพงานปักได้</p>
+          </div>
+          <a href="#shop-section" class="mt-6 border-t border-[#ddd] pt-4 text-[10px] font-mono tracking-widest">EXPLORE THE CATALOG ↗</a>
+        </div>
+
+        <div class="p-8 bg-[#F5F5F3] border border-[#E5E5E3] flex flex-col justify-between">
+          <div>
+            <p class="text-[10px] font-mono uppercase tracking-[.2em] text-[#777]">02 / Colorway</p>
+            <h3 class="mt-4 text-lg font-black uppercase">Color and embroidery</h3>
+            <p class="mt-2 text-xs text-[#666] leading-relaxed">ดูตัวเลือกสีหมวกและสีด้ายปักของรุ่นที่มีหลายแบบ</p>
+          </div>
+          <a href="#shop-section" class="mt-6 border-t border-[#ddd] pt-4 text-[10px] font-mono tracking-widest">VIEW THE CATALOG ↗</a>
+        </div>
+
+        <div class="p-8 bg-[#F5F5F3] border border-[#E5E5E3] flex flex-col justify-between">
+          <div>
+            <p class="text-[10px] font-mono uppercase tracking-[.2em] text-[#777]">03 / Craft</p>
+            <h3 class="mt-4 text-lg font-black uppercase">Materials and finish</h3>
+            <p class="mt-2 text-xs text-[#666] leading-relaxed">อ่านข้อมูลวัสดุ ทรง อุปกรณ์ และวิธีดูแลได้ในรายละเอียดสินค้า</p>
+          </div>
+          <a href="#shop-section" class="mt-6 border-t border-[#ddd] pt-4 text-[10px] font-mono tracking-widest">BROWSE THE ARCHIVE ↗</a>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       LOOKBOOK NOTE
+       ========================================================================== -->
+  <section class="py-16 bg-[#F5F5F3] border-b border-[#E5E5E3]">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+      <span class="text-xs font-mono uppercase tracking-ultra text-[#777777]">NOPIAN / ARCHIVE</span>
+      <h3 class="text-2xl sm:text-3xl font-black text-[#171717] tracking-tight uppercase mt-2">
+        NO PLAN. JUST STYLE.
+      </h3>
+      <p class="text-xs text-[#777777] mt-2 max-w-md mx-auto">
+        แคตตาล็อกภาพสินค้า สี และแนวคิดการออกแบบจาก NOPIAN
+      </p>
+
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       FOOTER (Dark Section with Pure White NOPIAN Logo)
+       ========================================================================== -->
+  <footer class="bg-[#111111] text-white pt-16 pb-12 border-t border-[#222222]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 border-b border-[#222222]">
+        
+        <!-- Brand Summary & White Logo -->
+        <div class="md:col-span-5 space-y-4">
+          <span class="nopian-logo-text text-3xl font-black tracking-street text-white block">
+            NOPIAN
+          </span>
+          <p class="text-xs text-[#888888] leading-relaxed max-w-sm">
+            แคตตาล็อกหมวก NOPIAN และรายละเอียดการออกแบบแต่ละรุ่น
+          </p>
+          <div class="text-xs font-mono text-[#555555]">
+            NO PLAN. JUST STYLE.
+          </div>
+        </div>
+
+        <!-- Links: Archive -->
+        <div class="md:col-span-2 space-y-3">
+          <p class="text-xs font-mono text-[#888888] uppercase tracking-wider">CATALOG</p>
+          <ul class="space-y-2 text-xs">
+            <li><a href="#shop-section" class="text-[#CCCCCC] hover:text-white transition-colors">Dad Caps</a></li>
+            <li><a href="#shop-section" class="text-[#CCCCCC] hover:text-white transition-colors">Snapbacks</a></li>
+            <li><a href="#shop-section" class="text-[#CCCCCC] hover:text-white transition-colors">Cordura Tactical</a></li>
+            <li><a href="#shop-section" class="text-[#CCCCCC] hover:text-white transition-colors">Merino Beanies</a></li>
+            <li><a href="#shop-section" class="text-[#CCCCCC] hover:text-white transition-colors">Archive Drop 01</a></li>
+          </ul>
+        </div>
+
+        <!-- Links: Client Care -->
+        <div class="md:col-span-2 space-y-3">
+          <p class="text-xs font-mono text-[#888888] uppercase tracking-wider">PRODUCT INFO</p>
+          <ul class="space-y-2 text-xs">
+            <li><a href="#shop-section" class="text-[#CCCCCC] hover:text-white transition-colors">Colors & embroidery</a></li>
+            <li><a href="#shop-section" class="text-[#CCCCCC] hover:text-white transition-colors">Materials & details</a></li>
+            <li><a href="#inside-label-section" class="text-[#CCCCCC] hover:text-white transition-colors">Product sizing & care</a></li>
+          </ul>
+        </div>
+
+        <!-- Links: Legal & Studio -->
+        <div class="md:col-span-3 space-y-3">
+          <p class="text-xs font-mono text-[#888888] uppercase tracking-wider">STUDIO</p>
+          <p class="text-xs text-[#888888] leading-relaxed">NO PLAN. JUST STYLE.</p>
+          <p class="mt-5 text-[10px] font-mono tracking-widest text-[#888888]">FOLLOW NOPIAN</p>
+          <div class="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-[10px] font-mono tracking-wider text-[#777777]">
+            <a id="social-instagram" href="#" aria-disabled="true" class="pointer-events-none opacity-50">INSTAGRAM · LINK PENDING</a>
+            <a id="social-tiktok" href="#" aria-disabled="true" class="pointer-events-none opacity-50">TIKTOK · LINK PENDING</a>
+            <a id="social-facebook" href="#" aria-disabled="true" class="pointer-events-none opacity-50">FACEBOOK · LINK PENDING</a>
+            <a id="social-youtube" href="#" aria-disabled="true" class="pointer-events-none opacity-50">YOUTUBE · LINK PENDING</a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-[11px] font-mono text-[#666666] gap-4">
+        <div>
+          © 2026 NOPIAN STREETWEAR. ALL RIGHTS RESERVED.
+        </div>
+        <div class="flex items-center gap-6">
+          <span class="hover:text-white cursor-pointer transition-colors" onclick="showToast('LEGAL', 'All intellectual property protected.')">TERMS</span>
+          <span class="hover:text-white cursor-pointer transition-colors" onclick="showToast('PRIVACY', 'Your privacy is strictly respected.')">PRIVACY</span>
+          <a href="admin.html" class="text-[#666666] hover:text-white transition-colors">STORE ADMIN</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <div id="quickview-modal" class="modal-backdrop quickview-backdrop fixed inset-0 bg-black/75 z-50 flex items-start justify-center p-4 backdrop-blur-sm overflow-y-auto overscroll-contain" role="dialog" aria-modal="true" aria-labelledby="qv-title">
+    <div id="quickview-modal-content" class="modal-content quickview-panel bg-white w-full max-w-4xl shadow-2xl border border-[#E5E5E3] relative">
+      
+      <!-- Close Button -->
+      <button id="close-quickview-btn" class="qv-modal-close z-20 w-8 h-8 bg-white border border-[#E5E5E3] flex items-center justify-center text-[#171717] hover:bg-black hover:text-white transition-colors" aria-label="ปิดรายละเอียดสินค้า">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-0">
+        
+        <!-- Left: Image & Thumbnails Gallery -->
+        <div class="md:col-span-6 bg-[#F5F5F3] p-8 flex flex-col justify-between items-center border-b md:border-b-0 md:border-r border-[#E5E5E3]">
+          <div id="qv-spin-stage" class="qv-spin-stage relative w-full aspect-square flex items-center justify-center p-4">
+            <img id="qv-main-img" src="images/nopian_spin_01.jpg" alt="NO PIAN cap, front view" class="w-full h-full object-contain max-h-[360px]">
+            <model-viewer id="qv-model-viewer" class="absolute inset-0 h-full w-full" style="display:none" camera-controls touch-action="pan-y" disable-pan interaction-prompt="none" camera-orbit="35deg 70deg 120%" min-camera-orbit="auto 0deg 40%" max-camera-orbit="auto 180deg 220%" shadow-intensity="1" alt="โมเดลหมวก NOPIAN หมุนและซูมได้"></model-viewer>
+            <button type="button" onclick="openImageZoom()" class="qv-zoom-button" aria-label="ขยายภาพสินค้า">⌕ <span>ZOOM</span></button>
+            <span id="qv-spin-hint" class="hidden absolute bottom-5 left-1/2 -translate-x-1/2 bg-white/90 border border-[#E5E5E3] px-3 py-1.5 text-[10px] font-mono uppercase tracking-wider text-[#555555] pointer-events-none">Drag to rotate</span>
+          </div>
+
+          <div id="qv-view-controls" class="hidden mt-3 grid grid-cols-2 gap-2 w-full">
+            <button id="qv-photos-mode" type="button" onclick="setQuickViewDisplayMode('photos')" class="border border-[#E5E5E3] bg-white px-3 py-2 text-[9px] font-mono tracking-widest">PHOTOS</button>
+            <button id="qv-3d-mode" type="button" onclick="setQuickViewDisplayMode('3d')" class="border border-[#171717] bg-[#171717] px-3 py-2 text-[9px] font-mono tracking-widest text-white">3D · DRAG TO ROTATE</button>
+          </div>
+
+          <!-- Thumbnails -->
+          <div id="qv-thumbnails" class="flex gap-2 mt-4 max-w-full overflow-x-auto pb-1">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- Right: Product Specifications -->
+        <div class="md:col-span-6 p-8 flex flex-col justify-between space-y-6">
+          <div>
+            <div class="flex items-center justify-between">
+              <span id="qv-series" class="text-xs font-mono uppercase text-[#777777] tracking-widest">
+                ARCHIVE 01 // BESTSELLER
+              </span>
+            </div>
+
+            <h3 id="qv-title" class="text-2xl font-black uppercase tracking-street text-[#171717] mt-2">
+              ORIGIN 01
+            </h3>
+
+            <p id="qv-desc" class="text-xs text-[#777777] leading-relaxed mt-4">
+              Crafted from 100% Japanese heavyweight cotton twill. Features centered 3D white embroidered NOPIAN branding.
+            </p>
+
+            <!-- Specs Grid -->
+            <div class="mt-6 space-y-2 border-t border-b border-[#F0F0EE] py-4 text-xs">
+              <div class="flex justify-between">
+                <span class="text-[#777777] font-mono">MATERIALS:</span>
+                <span id="qv-materials" class="font-bold text-[#171717] text-right">100% Japanese Cotton Twill</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-[#777777] font-mono">HARDWARE:</span>
+                <span id="qv-hardware" class="font-bold text-[#171717] text-right">Matte Black Clasp</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-[#777777] font-mono">COLORWAY:</span>
+                <span id="qv-colorway" class="font-bold text-[#171717]">Black / White</span>
+              </div>
+            </div>
+
+            <div id="qv-interior-tag" class="hidden mt-4 flex items-start gap-3 border border-[#E5E5E3] bg-[#F7F7F5] p-3">
+              <span class="shrink-0 border border-[#171717] bg-[#171717] px-2 py-1 text-[8px] font-mono font-bold tracking-wider text-white">INSIDE</span>
+              <div>
+                <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-[#171717]">ป้ายทอด้านในหมวก</p>
+                <p class="mt-1 text-[10px] leading-relaxed text-[#777777]">ระบุขนาด วัสดุ และวิธีดูแล เย็บติดอยู่ด้านในกระหม่อมหมวก</p>
+              </div>
+            </div>
+
+            <!-- Color Selection -->
+            <div id="qv-color-controls" class="hidden mt-6">
+              <div class="flex items-center justify-between mb-2">
+                <label class="block text-xs font-mono uppercase text-[#777777]">CAP / EMBROIDERY</label>
+                <span id="qv-color-label" class="text-[10px] font-mono uppercase tracking-wider text-[#171717]">BLACK / WHITE</span>
+              </div>
+              <div id="qv-color-options" class="grid grid-cols-3 gap-2"></div>
+              <p id="qv-embroidery-label" class="text-[10px] font-mono uppercase text-[#777777] mt-2">WHITE EMBROIDERY</p>
+            </div>
+            <!-- Size Selection -->
+            <div class="mt-6">
+              <label class="block text-xs font-mono uppercase text-[#777777] mb-2">FIT / SIZE</label><p id="qv-fit" class="text-xs font-bold text-[#171717]"></p>
+              <button type="button" onclick="openSizeGuide()" class="mt-2 text-[10px] underline underline-offset-4 text-[#555]">ดูคู่มือเลือกไซซ์และวิธีวัดรอบศีรษะ</button>
+            </div>
+
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <div id="image-zoom-modal" class="image-zoom-modal" onclick="closeImageZoom()" aria-hidden="true"><button type="button" onclick="closeImageZoom()" aria-label="ปิดภาพขยาย">×</button><img id="image-zoom-img" alt="ภาพสินค้าแบบขยาย"></div>
+  <div id="size-guide-modal" class="size-guide-modal" onclick="if(event.target===this)closeSizeGuide()" aria-hidden="true"><section><button type="button" onclick="closeSizeGuide()" aria-label="ปิดคู่มือไซซ์">×</button><p class="font-mono text-[9px] tracking-[.2em] text-[#888]">FIT GUIDE</p><h2>เลือกไซซ์หมวก</h2><p>ใช้สายวัดพันรอบศีรษะเหนือคิ้วประมาณ 1 ซม. และเหนือใบหู วัดให้พอดีโดยไม่รัดแน่น</p><div><b>54–60 ซม.</b><span>Adjustable — ปรับสายด้านหลัง เหมาะกับรอบศีรษะส่วนใหญ่</span></div><div><b>56 ซม.</b><span>Fitted S/M — ทรงพอดี ไม่ปรับสาย</span></div><div><b>59 ซม.</b><span>Fitted L/XL — ทรงพอดี ไม่ปรับสาย</span></div><small>หมวกแต่ละทรงอาจคลาดเคลื่อนเล็กน้อย แนะนำวัดรอบศีรษะก่อนสั่ง</small></section></div>
+
+  <!-- ==========================================================================
+       SEARCH MODAL
+       ========================================================================== -->
+  <div id="search-modal" class="modal-backdrop fixed inset-0 bg-black/75 z-50 flex items-start justify-center p-4 pt-20 backdrop-blur-sm">
+    <div class="bg-white w-full max-w-xl shadow-2xl border border-[#E5E5E3] overflow-hidden">
+      
+      <div class="p-4 border-b border-[#E5E5E3] flex items-center justify-between bg-[#F5F5F3]">
+        <div class="flex items-center gap-3 flex-grow">
+          <i data-lucide="search" class="w-4 h-4 text-[#777777]"></i>
+          <input type="text" id="search-modal-input" placeholder="SEARCH CAPS, ARCHIVES, MATERIALS..." 
+                 class="w-full bg-transparent text-xs uppercase tracking-wider font-mono text-[#171717] focus:outline-none placeholder:text-[#999999]">
+        </div>
+        <button id="close-search-btn" class="text-[#777777] hover:text-black p-1">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div id="search-modal-results" class="max-h-80 overflow-y-auto divide-y divide-[#F0F0EE]">
+        <p class="text-xs text-[#777777] uppercase tracking-wider py-8 text-center font-mono">
+          TYPE TO DISCOVER ARCHIVAL SILHOUETTES
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Mobile Menu Toggle Handler -->
+  <script>
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      if (menu) menu.classList.toggle('hidden');
+    }
+  </script>
+
+  <!-- Application Script -->
+  <script src="app.js?v=showcase-catalog-2026-12-14"></script>
+</body>
+</html>
